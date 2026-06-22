@@ -1,0 +1,860 @@
+/* ============================================================
+   PORTFOLIO — NEO-BRUTALISM (GREEN)
+   Struktur file:
+   1. Reset & Variabel
+   2. Utilitas & Animasi Global
+   3. Navbar
+   4. Hero Section
+   5. Tentang Saya
+   6. Media Sosial & Tautan
+   7. Statistik
+   8. Kontak
+   9. Footer
+   10. Komponen kecil (tombol, back-to-top)
+   11. Responsive (mobile-first sudah ada di tiap blok,
+       breakpoint tambahan di akhir file)
+   ============================================================ */
+
+/* ---------- 1. RESET & VARIABEL ---------- */
+:root {
+  /* Palet warna utama */
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-100: #dcfce7;
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --gray-text: #4b5563;
+
+  /* Neo-brutalism tokens */
+  --border-width: 4px;
+  --border-color: var(--black);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --shadow-offset: 8px;
+  --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 0 var(--black);
+  --shadow-hard-sm: 5px 5px 0 0 var(--black);
+  --shadow-green: var(--shadow-offset) var(--shadow-offset) 0 0 var(--green-600);
+
+  /* Tipografi */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Transisi */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--green-100);
+  color: var(--black);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Texture grain halus agar terasa premium, bukan flat polos */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fokus keyboard tetap terlihat (aksesibilitas) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Hormati preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 2. UTILITAS & ANIMASI GLOBAL ---------- */
+.section__inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--green-600);
+  margin-bottom: 8px;
+}
+
+.section__title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 12px;
+}
+
+.section__subtitle {
+  color: var(--gray-text);
+  font-size: 1rem;
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+
+/* Animasi fade-up untuk hero (muncul saat load halaman) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.7s var(--ease) forwards;
+}
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+.delay-5 { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animasi reveal saat elemen masuk viewport (via Intersection Observer) */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 3. NAVBAR ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 16px 20px;
+  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.navbar.is-scrolled {
+  background-color: var(--green-100);
+  border-bottom: var(--border-width) solid var(--black);
+}
+
+.navbar__inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--black);
+  color: var(--white);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--black);
+}
+.navbar__logo .dot {
+  color: var(--green-500);
+}
+
+.navbar__links {
+  display: none;
+  gap: 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.navbar__links a {
+  position: relative;
+  padding-bottom: 4px;
+}
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: var(--green-600);
+  transition: width 0.25s var(--ease);
+}
+.navbar__links a:hover::after {
+  width: 100%;
+}
+
+.navbar__toggle {
+  background: var(--white);
+  border: var(--border-width) solid var(--black);
+  border-radius: var(--radius-sm);
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard-sm);
+}
+.navbar__toggle:active {
+  box-shadow: none;
+  transform: translate(5px, 5px);
+}
+
+/* Menu mobile dropdown */
+.navbar__links.is-open {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  left: 20px;
+  background: var(--white);
+  border: var(--border-width) solid var(--black);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+  gap: 16px;
+}
+
+/* ---------- 4. HERO SECTION ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 20px 80px;
+  overflow: hidden;
+}
+
+/* Bentuk dekoratif khas neo-brutalism: blok solid dengan rotasi */
+.hero__shape {
+  position: absolute;
+  border: var(--border-width) solid var(--black);
+  z-index: 0;
+}
+.hero__shape--1 {
+  width: 90px;
+  height: 90px;
+  background: var(--green-500);
+  border-radius: var(--radius-md);
+  top: 14%;
+  left: 8%;
+  transform: rotate(-12deg);
+  animation: floatSlow 6s ease-in-out infinite;
+}
+.hero__shape--2 {
+  width: 70px;
+  height: 70px;
+  background: var(--white);
+  border-radius: 50%;
+  bottom: 12%;
+  right: 9%;
+  animation: floatSlow 7s ease-in-out infinite reverse;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-18px) rotate(-4deg); }
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero__photo-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 28px;
+}
+
+.hero__photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: var(--border-width) solid var(--black);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+  background: var(--white);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.hero__photo:hover {
+  transform: translate(-4px, -4px) rotate(-3deg);
+  box-shadow: 12px 12px 0 0 var(--black);
+}
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__badge {
+  position: absolute;
+  bottom: -6px;
+  right: -14px;
+  background: var(--green-500);
+  border: 3px solid var(--black);
+  border-radius: 30px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  box-shadow: var(--shadow-hard-sm);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-600);
+  margin-bottom: 10px;
+}
+
+.hero__name {
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  margin-bottom: 10px;
+}
+
+.hero__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  color: var(--black);
+  background: var(--white);
+  display: inline-block;
+  padding: 6px 18px;
+  border: 3px solid var(--black);
+  border-radius: 30px;
+  box-shadow: var(--shadow-hard-sm);
+  margin-bottom: 20px;
+}
+.hero__divider {
+  color: var(--green-600);
+  margin: 0 6px;
+}
+
+.hero__desc {
+  font-size: 1rem;
+  color: var(--gray-text);
+  margin-bottom: 32px;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounceDown 2s infinite;
+}
+@keyframes bounceDown {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+/* ---------- 5. TENTANG SAYA ---------- */
+.about {
+  background: var(--white);
+  border-top: var(--border-width) solid var(--black);
+  border-bottom: var(--border-width) solid var(--black);
+  padding: 90px 0;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.about__card {
+  background: var(--white);
+  border: var(--border-width) solid var(--black);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.about__card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0 0 var(--black);
+}
+
+.about__card--accent {
+  background: var(--green-500);
+}
+.about__card--accent p {
+  color: var(--black);
+  font-weight: 500;
+}
+
+.about__icon {
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--black);
+  border-radius: var(--radius-sm);
+  background: var(--green-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+}
+.about__card--accent .about__icon {
+  background: var(--white);
+}
+
+.about__card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+
+.about__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 2px dashed #d1d5db;
+  font-size: 0.92rem;
+}
+.about__list li:last-child {
+  border-bottom: none;
+}
+.about__list li span {
+  color: var(--gray-text);
+}
+
+.about__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.about__tags span {
+  background: var(--green-100);
+  border: 2.5px solid var(--black);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+/* ---------- 6. MEDIA SOSIAL & TAUTAN ---------- */
+.links {
+  padding: 90px 0;
+  background: var(--green-100);
+}
+
+.links__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.link-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  border: var(--border-width) solid var(--black);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.link-card:hover,
+.link-card:active {
+  transform: translate(-5px, -5px);
+  box-shadow: 11px 11px 0 0 var(--black);
+}
+
+.link-card__icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--black);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: var(--green-100);
+  transition: transform 0.3s var(--ease);
+}
+.link-card:hover .link-card__icon {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.link-card__text h3 {
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+.link-card__text p {
+  font-size: 0.85rem;
+  color: var(--gray-text);
+  font-family: var(--font-mono);
+}
+
+.link-card__arrow {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.link-card:hover .link-card__arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Warna ikon unik per-platform agar hover terasa berbeda satu sama lain */
+.link-card--instagram:hover .link-card__icon { background: #fce7f3; color: #d6336c; }
+.link-card--whatsapp:hover .link-card__icon { background: #dcfce7; color: #16a34a; }
+.link-card--github:hover .link-card__icon { background: #1f2937; color: #fff; }
+.link-card--linkedin:hover .link-card__icon { background: #dbeafe; color: #1d4ed8; }
+.link-card--youtube:hover .link-card__icon { background: #fee2e2; color: #dc2626; }
+.link-card--tiktok:hover .link-card__icon { background: #111827; color: #fff; }
+.link-card--email:hover .link-card__icon { background: var(--green-500); color: #fff; }
+.link-card--website:hover .link-card__icon { background: var(--black); color: var(--green-500); }
+
+/* Efek tap untuk perangkat sentuh/mobile */
+.link-card.is-touched {
+  transform: scale(0.97);
+  box-shadow: 4px 4px 0 0 var(--black);
+}
+
+/* ---------- 7. STATISTIK ---------- */
+.stats {
+  background: var(--black);
+  color: var(--white);
+  padding: 90px 0;
+  border-top: var(--border-width) solid var(--black);
+  border-bottom: var(--border-width) solid var(--black);
+}
+.stats .section__eyebrow { color: var(--green-500); }
+.stats .section__title,
+.stats .section__subtitle { color: var(--white); }
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.stat-card {
+  background: var(--green-500);
+  color: var(--black);
+  border: var(--border-width) solid var(--white);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: 7px 7px 0 0 var(--green-600);
+  transition: transform 0.3s var(--ease);
+}
+.stat-card--alt {
+  background: var(--white);
+}
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.stat-card__icon {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.stat-card__number {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 700;
+}
+
+.stat-card__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 8. KONTAK ---------- */
+.contact {
+  padding: 90px 0;
+  background: var(--green-100);
+}
+
+.contact__card {
+  background: var(--white);
+  border: var(--border-width) solid var(--black);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  padding: 48px 28px;
+  text-align: center;
+}
+.contact__card h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  margin-bottom: 12px;
+}
+.contact__card p {
+  color: var(--gray-text);
+  margin-bottom: 28px;
+}
+
+/* ---------- 9. FOOTER ---------- */
+.footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 56px 0 36px;
+  text-align: center;
+}
+
+.footer__quote {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 600;
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: var(--green-100);
+}
+
+.footer__socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.footer__socials a {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--green-500);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.footer__socials a:hover {
+  background: var(--green-500);
+  color: var(--black);
+  transform: translateY(-4px);
+}
+
+.footer__copy {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  font-family: var(--font-mono);
+}
+
+/* ---------- 10. KOMPONEN: TOMBOL & BACK-TO-TOP ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 26px;
+  border: var(--border-width) solid var(--black);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.btn--primary {
+  background: var(--green-500);
+  color: var(--black);
+  box-shadow: var(--shadow-hard-sm);
+}
+.btn--primary:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 0 var(--black);
+}
+.btn--primary:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.btn--ghost {
+  background: var(--white);
+  color: var(--black);
+  box-shadow: var(--shadow-hard-sm);
+}
+.btn--ghost:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 0 var(--green-600);
+  background: var(--green-100);
+}
+.btn--ghost:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.btn--lg {
+  padding: 16px 34px;
+  font-size: 1.05rem;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--black);
+  border-radius: var(--radius-sm);
+  background: var(--green-500);
+  color: var(--black);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard-sm);
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 0 var(--black);
+}
+
+/* ---------- 11. RESPONSIVE BREAKPOINTS ---------- */
+
+/* Tablet ke atas (≥768px) */
+@media (min-width: 768px) {
+  .navbar__links {
+    display: flex;
+    position: static;
+  }
+  .navbar__toggle {
+    display: none;
+  }
+
+  .about__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .links__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero__photo {
+    width: 170px;
+    height: 170px;
+  }
+}
+
+/* Desktop / Laptop ke atas (≥1024px) */
+@media (min-width: 1024px) {
+  .links__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero {
+    padding-top: 140px;
+  }
+
+  .hero__name {
+    font-size: 4.2rem;
+  }
+}
+
+/* Smartphone kecil (≤380px) -- rapatkan sedikit padding */
+@media (max-width: 380px) {
+  .section__inner {
+    padding: 0 16px;
+  }
+  .about__card,
+  .contact__card {
+    padding: 22px;
+  }
+  .hero {
+    padding-top: 100px;
+  }
+}

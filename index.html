@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raka Pratama — Full-Stack Developer</title>
+  <meta name="description"
+    content="Halaman profil pribadi Raka Pratama. Full-Stack Developer & UI Engineer. Temukan semua tautan, proyek, dan media sosial saya di sini." />
+
+  <!-- Font Awesome (icon library) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Google Fonts: Space Grotesk (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Noise/texture overlay untuk kesan premium -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#home" class="navbar__logo">FA<span class="dot">.</span></a>
+      <nav class="navbar__links">
+        <a href="#about">Tentang</a>
+        <a href="#links">Tautan</a>
+        <a href="#stats">Statistik</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Buka menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ 1. HERO SECTION ============ -->
+  <section class="hero" id="home">
+    <div class="hero__shape hero__shape--1" aria-hidden="true"></div>
+    <div class="hero__shape hero__shape--2" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__photo-wrap fade-up">
+        <div class="hero__photo">
+          <img src="https://api.dicebear.com/10.x/lorelei/svg?seed=p2z5tpo6"
+            alt="Foto profil Raka Pratama" />
+        </div>
+        <span class="hero__badge" aria-hidden="true">
+          <i class="fa-solid fa-bolt"></i> Available
+        </span>
+      </div>
+
+      <p class="hero__eyebrow fade-up delay-1">// Halo, perkenalkan saya</p>
+      <h1 class="hero__name fade-up delay-2">Fahri Fachrezzy</h1>
+      <p class="hero__tagline fade-up delay-3">
+        Vibe Coder <span class="hero__divider">×</span> Gamers
+      </p>
+      <p class="hero__desc fade-up delay-4">
+        Saya membangun produk digital seperti menyusun strategi dalam game: cepat, presisi, dan berorientasi pada
+        pengalaman pengguna. Dari pixel pertama di layar hingga baris kode terakhir di server, saya memastikan setiap
+        detail bekerja dengan optimal.
+      </p>
+
+      <div class="hero__cta fade-up delay-5">
+        <a href="#contact" class="btn btn--primary">
+          <i class="fa-solid fa-paper-plane"></i> Hubungi Saya
+        </a>
+        <a href="#links" class="btn btn--ghost">
+          <i class="fa-solid fa-link"></i> Lihat Sosial Media
+        </a>
+      </div>
+    </div>
+
+    <a href="#about" class="hero__scroll" aria-label="Gulir ke bawah">
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- ============ 2. TENTANG SAYA ============ -->
+  <section class="about" id="about">
+    <div class="section__inner">
+      <p class="section__eyebrow reveal">Profil</p>
+      <h2 class="section__title reveal">Tentang Saya</h2>
+
+      <div class="about__grid">
+        <article class="about__card reveal">
+          <div class="about__icon"><i class="fa-solid fa-user-pen"></i></div>
+          <h3>Biodata</h3>
+          <ul class="about__list">
+            <li><span>Nama</span><strong>Fahri Fachrezzy</strong></li>
+            <li><span>Domisili</span><strong>Lampung, Indonesia</strong></li>
+            <li><span>Peran</span><strong>Ai assisted Full-Stack Developer</strong></li>
+            <li><span>Fokus</span><strong>Promt Engineer & Gamers</strong></li>
+            <li><span>Status</span><strong>Terbuka untuk proyek</strong></li>
+          </ul>
+        </article>
+
+        <article class="about__card about__card--accent reveal">
+          <div class="about__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>Latar Belakang</h3>
+          <p>
+            Memulai dari otodidak membuat website sederhana, kini fokus mengembangkan
+            aplikasi web modern dengan performa tinggi. Senang merancang sistem yang
+            rapi sekaligus antarmuka yang terasa hidup.
+          </p>
+        </article>
+
+        <article class="about__card reveal">
+          <div class="about__icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Keahlian</h3>
+          <div class="about__tags">
+            <span>JavaScript</span>
+            <span>Education</span>
+            <span>Python</span>
+            <span>HTML & CSS</span>
+            <span>UI/UX</span>
+            <span>Tailwind</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. MEDIA SOSIAL & TAUTAN ============ -->
+  <section class="links" id="links">
+    <div class="section__inner">
+      <p class="section__eyebrow reveal">Terhubung</p>
+      <h2 class="section__title reveal">Media Sosial &amp; Tautan</h2>
+      <p class="section__subtitle reveal">Pilih platform untuk terhubung atau melihat karya saya.</p>
+
+      <div class="links__grid">
+
+        <a href="https://www.instagram.com/fahrifachrezzy19?igsh=MW1nNmVramg2bWVzeg==" target="_blank" rel="noopener noreferrer"
+          class="link-card link-card--instagram reveal">
+          <div class="link-card__icon"><i class="fa-brands fa-instagram"></i></div>
+          <div class="link-card__text">
+            <h3>Instagram</h3>
+            <p>@fahrifachrezzy19</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer"
+          class="link-card link-card--whatsapp reveal">
+          <div class="link-card__icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="link-card__text">
+            <h3>WhatsApp</h3>
+            <p>Chat langsung</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+        <a href="https://github.com/oyenzzy" target="_blank" rel="noopener noreferrer"
+          class="link-card link-card--github reveal">
+          <div class="link-card__icon"><i class="fa-brands fa-github"></i></div>
+          <div class="link-card__text">
+            <h3>GitHub</h3>
+            <p>@oyenzzy</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/fahri-fachrezzy-a6b623362?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+          class="link-card link-card--linkedin reveal">
+          <div class="link-card__icon"><i class="fa-brands fa-linkedin-in"></i></div>
+          <div class="link-card__text">
+            <h3>LinkedIn</h3>
+            <p>Fahri Fachrezzy</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer"
+          class="link-card link-card--youtube reveal">
+          <div class="link-card__icon"><i class="fa-brands fa-youtube"></i></div>
+          <div class="link-card__text">
+            <h3>YouTube</h3>
+            <p>Tutorial & vlog</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+        <a href="https://tiktok.com/@cinoyen" target="_blank" rel="noopener noreferrer"
+          class="link-card link-card--tiktok reveal">
+          <div class="link-card__icon"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="link-card__text">
+            <h3>TikTok</h3>
+            <p>@cinoyen</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+        <a href="mailto:fachrezzyfahri@gmail.com" class="link-card link-card--email reveal">
+          <div class="link-card__icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="link-card__text">
+            <h3>Email</h3>
+            <p>fachrezzyfahri@gmail.com</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+        <a href="https://" target="_blank" rel="noopener noreferrer"
+          class="link-card link-card--website reveal">
+          <div class="link-card__icon"><i class="fa-solid fa-globe"></i></div>
+          <div class="link-card__text">
+            <h3>Website</h3>
+            <p>Fahri.web</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-card__arrow"></i>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. STATISTIK / HIGHLIGHT ============ -->
+  <section class="stats" id="stats">
+    <div class="section__inner">
+      <p class="section__eyebrow reveal">Sekilas Angka</p>
+      <h2 class="section__title reveal">Statistik &amp; Highlight</h2>
+
+      <div class="stats__grid">
+        <div class="stat-card reveal">
+          <div class="stat-card__icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <p class="stat-card__number" data-count="11">0</p>
+          <p class="stat-card__label">Proyek Selesai</p>
+        </div>
+
+        <div class="stat-card stat-card--alt reveal">
+          <div class="stat-card__icon"><i class="fa-solid fa-clock"></i></div>
+          <p class="stat-card__number" data-count="2">0</p>
+          <p class="stat-card__label">Tahun Pengalaman</p>
+        </div>
+
+        <div class="stat-card reveal">
+          <div class="stat-card__icon"><i class="fa-solid fa-users"></i></div>
+          <p class="stat-card__number" data-count="100" data-suffix="">0</p>
+          <p class="stat-card__label">Followers</p>
+        </div>
+
+        <div class="stat-card stat-card--alt reveal">
+          <div class="stat-card__icon"><i class="fa-solid fa-layer-group"></i></div>
+          <p class="stat-card__number" data-count="9">0</p>
+          <p class="stat-card__label">Teknologi Dikuasai</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KONTAK SINGKAT ============ -->
+  <section class="contact" id="contact">
+    <div class="section__inner">
+      <div class="contact__card reveal">
+        <h2>Punya proyek menarik?</h2>
+        <p>Mari diskusikan ide Anda. Saya selalu terbuka untuk kolaborasi baru.</p>
+        <a href="mailto:fachrezzyfahri@gmail.com" class="btn btn--primary btn--lg">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. FOOTER ============ -->
+  <footer class="footer">
+    <div class="section__inner footer__inner">
+      <p class="footer__quote">"Kode yang baik adalah karya yang bekerja diam-diam, tanpa minta dipuji."</p>
+
+      <div class="footer__socials">
+        <a href="https://www.instagram.com/fahrifachrezzy19?igsh=MW1nNmVramg2bWVzeg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+            class="fa-brands fa-instagram"></i></a>
+        <a href="https://github.com/oyenzzy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
+            class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/fahri-fachrezzy-a6b623362?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+            class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i
+            class="fa-brands fa-youtube"></i></a>
+        <a href="mailto:fachrezzyfahri@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+
+      <p class="footer__copy">&copy; <span id="year"></span> Raka Pratama. Dibuat dengan kopi dan rasa ingin tahu.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol kembali ke atas -->
+  <button id="backToTop" class="back-to-top" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
